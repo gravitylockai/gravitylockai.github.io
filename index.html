@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gravity Lock AI — The missing layer between human intent and model response</title>
+  <meta name="description" content="Gravity Lock AI builds the deterministic input control layer for enterprise LLM deployments. A structural filter between the human hand and the model's response." />
+  <meta property="og:title" content="Gravity Lock AI" />
+  <meta property="og:description" content="The missing layer between human intent and model response." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gravitylock.ai/" />
+  <meta property="og:image" content="https://gravitylock.ai/assets/logo.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:          #FAF8F3;   /* warm off-white, matches logo background */
+      --bg-elev:     #F2EFE8;
+      --ink:         #1A2547;   /* deep navy from the logo */
+      --ink-mute:    #4A5572;
+      --ink-dim:     #8A93A4;
+      --gold:        #B5852E;   /* darker gold — readable on cream */
+      --gold-soft:   #8A6520;   /* darker still, for pull-quote weight */
+      --gold-bright: #D4A24C;   /* original gold, for accent rules and lines */
+      --rule:        rgba(26,37,71,0.10);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+    /* --- HERO --- */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 64px;
+    }
+    .hero img.logo {
+      width: 220px;
+      height: auto;
+      margin-bottom: 12px;
+    }
+    .hero .brand {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 4px 0 28px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      max-width: 22ch;
+      margin: 0 0 24px;
+    }
+    .hero .sub {
+      max-width: 50ch;
+      color: var(--ink-mute);
+      font-size: 17px;
+      margin: 0 auto;
+    }
+
+    /* --- SECTIONS --- */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(26px, 3.6vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0 0 24px;
+      max-width: 28ch;
+    }
+    h2.nowrap {
+      white-space: nowrap;
+      font-size: clamp(22px, 3.0vw, 30px);
+      max-width: none;
+    }
+    p {
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+    p.mute { color: var(--ink-mute); }
+
+    /* Pull quote */
+    blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.4;
+      color: var(--ink);
+      border-left: 3px solid var(--gold-bright);
+      margin: 32px 0;
+      padding: 6px 0 6px 22px;
+      max-width: 36ch;
+    }
+
+    /* Three-up structural list */
+    .triad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin: 28px 0 8px;
+    }
+    .triad .item {
+      border-top: 1px solid var(--gold-bright);
+      padding-top: 14px;
+    }
+    .triad .item .name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .triad .item .desc {
+      font-size: 14px;
+      color: var(--ink-mute);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Status row */
+    .status {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 40px;
+      margin-top: 24px;
+    }
+    .status .item .label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 4px;
+    }
+    .status .item .value {
+      font-size: 16px;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Contact block */
+    .contact {
+      padding: 96px 0 64px;
+      text-align: center;
+      border-top: 1px solid var(--rule);
+    }
+    .contact .name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .contact .role {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin: 0 0 28px;
+    }
+    .contact a.email {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(181, 133, 46, 0.45);
+      padding-bottom: 3px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .contact a.email:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 32px 36px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-dim);
+      border-top: 1px solid var(--rule);
+    }
+    footer .sep { margin: 0 12px; color: var(--rule); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 22px; }
+      .hero { min-height: 80vh; padding: 56px 18px 40px; }
+      .hero img.logo { width: 160px; }
+      section { padding: 60px 0; }
+      .triad { grid-template-columns: 1fr; gap: 22px; }
+      .status { grid-template-columns: 1fr; }
+      blockquote { font-size: 22px; }
+      h2.nowrap { white-space: normal; font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img src="assets/logo.png" alt="Gravity Lock AI" class="logo" />
+    <div class="brand">Gravity Lock AI</div>
+    <h1>The missing layer between human intent and model response.</h1>
+    <p class="sub">A deterministic input control engine for enterprise LLM deployments &mdash; a structural filter between the human hand and the model&rsquo;s response.</p>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">The Problem</div>
+      <h2 class="nowrap">AI mirrors the one whose hand holds it.</h2>
+      <p>Enterprises deploying large language models today are not deploying a consistent system. They are deploying a population of uncoordinated, session-level interactions &mdash; one per employee, per task, per day. Each interaction varies with how input is constructed. The resulting variability in output is structural, not incidental, and it accumulates into measurable operational cost.</p>
+      <blockquote>Most mirrors need a filter. In most enterprise LLM deployments, no such filter exists.</blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">The Layer</div>
+      <h2>Input control, enforced before the model runs.</h2>
+      <p>The Gravity Word Translator (GWT) is a deterministic AI input control engine. It intercepts natural language input, applies a mode-specific constraint transformation through an eight-step ordered pipeline, and returns a structurally governed input before inference begins.</p>
+      <p>This is not prompt engineering, a wrapper, or a UX feature. It is a runtime layer and protocol for input control &mdash; the primary layer that enforces deterministic structural constraints at the input boundary, prior to inference.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">The Framework</div>
+      <h2>Triadic Constraint Theorem.</h2>
+      <p class="mute">Three structural properties required for stable input-driven systems. Removing any one results in measurable degradation in output consistency.</p>
+      <div class="triad">
+        <div class="item">
+          <p class="name">Authenticity</p>
+          <p class="desc">Inputs carry verifiable structure attributable to a governed source, not free-form drift.</p>
+        </div>
+        <div class="item">
+          <p class="name">Sequencing</p>
+          <p class="desc">Token order is constrained by a deterministic positional protocol, not by user habit.</p>
+        </div>
+        <div class="item">
+          <p class="name">Irreversibility</p>
+          <p class="desc">Once transformed, the structured artifact cannot regress to unstructured form mid-pipeline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Why It Matters</div>
+      <h2>Model&#8209;agnostic, deterministic, dependency&#8209;locked.</h2>
+      <p>GWT operates entirely at the input boundary. It does not access model weights, embeddings, fine-tuning data, or internal representations. It works across current and future LLMs &mdash; GPT-4o, Claude, Gemini, Llama, Mistral, Grok, local enterprise fine-tunes &mdash; and across multiple model environments deployed by enterprise partners.</p>
+      <p>Identical inputs always produce identical structured outputs. That determinism is the foundation of the patent architecture and the source of the measurable performance guarantees.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Status</div>
+      <h2>Built. Running. Filed.</h2>
+      <p class="mute">A fully functioning implementation under attorney work product. Not a concept.</p>
+      <div class="status">
+        <div class="item"><p class="label">Implementation</p><p class="value">Deterministic transformation engine across 10 operational modes and 3 strength levels</p></div>
+        <div class="item"><p class="label">API Surface</p><p class="value">Python and JavaScript verification libraries, SDK, example server, Postman collection</p></div>
+        <div class="item"><p class="label">Patent Portfolio</p><p class="value">Nine dependency-locked patent families &mdash; the nine filed families constitute the complete portfolio</p></div>
+        <div class="item"><p class="label">Telemetry</p><p class="value">Per-turn coherence scoring; mean coherence per mode, per operator, per period</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <p class="name">Thomas Elliott Friend</p>
+      <p class="role">Founder &middot; Gravity Lock AI LLC</p>
+      <a class="email" href="mailto:Tom.Friend@GravityLock.AI">Tom.Friend@GravityLock.AI</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Gravity Lock AI LLC
+    <span class="sep">&middot;</span>
+    Charlotte, NC
+    <span class="sep">&middot;</span>
+    USPTO Customer No. 224891
+  </footer>
+
+</body>
+</html>
